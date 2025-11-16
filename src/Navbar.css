@@ -1,0 +1,164 @@
+
+.navbar-expand-lg .navbar-nav-scroll {
+        overflow: visible;
+        margin-right: 530px;
+    }
+
+    .navbar-expand-lg {
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        height: 70px;
+    }
+
+.custom-navbar {
+
+background: linear-gradient(130deg, #0A0E2B 0%, #201246 45%, #4A1972 100%) !important;
+  padding: 0.7rem 1rem;
+  box-shadow: 0 0 15px rgba(82, 39, 255, 0.25);
+  position: sticky !important;
+  top: 0;
+  z-index: 10000000000;
+  width: 100%;
+}
+
+.custom-navbar .navbar-brand {
+  color: #ffffff;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  margin-left: 10px;
+}
+
+.custom-navbar .navbar-brand:hover {
+  color: #baa7f4;
+}
+
+.custom-navbar .nav-link {
+  color: #d6d3ff !important;
+  margin-right: 10px;
+  font-weight: 500;
+  transition: 0.25s ease;
+}
+
+.custom-navbar .nav-link:hover {
+  color: #ffffff !important;
+  text-shadow: 0 0 8px #5227ff;
+}
+
+/* Dropdown */
+.custom-navbar .dropdown-menu {
+  background: rgba(22, 20, 30, 0.95);
+  border: 1px solid #5227ff55;
+  backdrop-filter: blur(8px);
+}
+
+.custom-navbar .dropdown-item {
+  color: #d6d3ff;
+}
+
+.custom-navbar .dropdown-item:hover {
+  background: #5227ff33;
+  color: #ffffff;
+}
+
+.dropdown-menu {
+  z-index: 999999 !important;
+}
+
+
+/* Search Input */
+.custom-navbar .form-control {
+  background: white;
+  border: 2px solid #5227ff55;
+  color: white;
+}
+
+.custom-navbar .form-control:focus {
+  background: white!important;
+  border-color: #5227ff;
+  box-shadow: 0 0 10px #5227ff55;
+  color: black;
+}
+
+.custom-navbar .btn-outline-success {
+  border-color: #5227ff;
+  color: #e0d9ff;
+}
+
+.custom-navbar .btn-outline-success:hover {
+  background: #5227ff;
+  color: #fff;
+  box-shadow: 0 0 10px #5227ff;
+}
+
+
+.custom-navbar.navbar-blur {
+  background: rgba(20, 14, 40, 0.45) !important;
+  backdrop-filter: blur(15px) saturate(160%);
+  -webkit-backdrop-filter: blur(15px) saturate(160%);
+  transition: background 0.35s ease, backdrop-filter 0.35s ease;
+  box-shadow: 0 0 25px rgba(82, 39, 255, 0.35);
+}
+
+/* Fix navbar spacing for medium screens */
+@media (max-width: 1364px) {
+  .navbar-expand-lg .navbar-nav-scroll {
+    margin-right: 500px;  /* shrink the gap */
+  }
+}
+
+@media (max-width: 1335px) {
+  .navbar-expand-lg .navbar-nav-scroll {
+    margin-right: 400px;  /* shrink the gap */
+  }
+}
+
+@media (max-width: 1285px) {
+  .navbar-expand-lg .navbar-nav-scroll {
+    margin-right: 300px;  /* shrink the gap */
+  }
+}
+
+@media (max-width: 1150px) {
+  .navbar-expand-lg .navbar-nav-scroll {
+    margin-right: 150px;
+  }
+}
+
+/* When Bootstrap collapses navbar (992px), remove forced margin */
+@media (max-width: 992px) {
+  .navbar-expand-lg .navbar-nav-scroll {
+    margin-right: 0 !important;
+  }
+}
+/* Mobile menu dropdown background fix */
+@media (max-width: 992px) {
+  .navbar-collapse {
+    background: rgba(10, 14, 43, 0.95) !important; /* dark glassy background */
+    padding: 1rem;
+    border-radius: 12px;
+    height: 350px;
+  }
+  
+
+
+  .navbar-nav .nav-link {
+    color: #fff !important;
+  }
+}
+@media (max-width: 992px) {
+  .navbar-nav .nav-link {
+    padding: 10px 0;
+  }
+}
+
+
+@media (max-width: 992px) {
+.custom-navbar .form-control {
+margin-top: 160px !important;
+}
+.custom-navbar .btn-outline-success{
+  margin-top: 160px !important;
+}
+}
+

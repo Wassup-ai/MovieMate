@@ -1,0 +1,27 @@
+/* DotGrid.css — now acts as global animated background */
+
+.dot-grid {
+  position: fixed;             /* stays in place as user scrolls */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;                  /* sits behind all content */
+  overflow: hidden;
+  background: radial-gradient(circle at top left, #1a0b2e, #0a0613);
+  pointer-events: none;        /* doesn’t block clicks */
+}
+
+.dot-grid__wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.dot-grid__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}

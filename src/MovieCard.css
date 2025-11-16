@@ -1,0 +1,184 @@
+
+
+.movie-card {
+  position: relative;
+  width: 300px;
+  height: 420px;
+  background-color: #504e4e8e;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease;
+}
+
+.movie-card:hover {
+  transform: translateY(-10px);
+}
+
+.movie-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.3s ease;
+}
+
+.movie-card:hover img {
+  opacity: 0.3;
+}
+
+.movie-info {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: rgba(0, 0, 0, 0.8);
+  color: white;
+  padding: 20px;
+  transform: translateY(100%);
+  transition: transform 0.3s ease-in-out;
+}
+
+.movie-card:hover .movie-info {
+  transform: translateY(0);
+}
+
+.movie-info h4 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.movie-info p {
+  margin: 5px 0 0;
+}
+
+/* --- SUPER CINEMATIC REVEAL --- */
+.jaw-hidden {
+  opacity: 0;
+  transform: translateY(60px) scale(0.85) rotateX(15deg);
+  filter: blur(10px);
+}
+
+.jaw-card {
+  opacity: 1;
+  transform: translateY(0) scale(1) rotateX(0deg);
+  filter: blur(0px);
+  transition: 
+    opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.9s ease-out;
+}
+
+/* EXTRA POLISH: animate inside elements */
+.movie-card img,
+.movie-info {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.jaw-card img {
+  animation: fadeUp 0.8s ease-out forwards;
+  animation-delay: 0.2s;
+}
+
+.jaw-card .movie-info {
+  animation: fadeUp 1s ease-out forwards;
+  animation-delay: 0.35s;
+}
+
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.dd{
+    font-size: 2.8rem;
+  font-weight: 800;
+  color: #ffffff;
+  text-shadow: 0 0 20px rgba(124, 58, 237, 0.5);
+  margin-bottom: 3.9rem !important;
+}
+
+/* ===========================
+   FIX: Force .movie-info hidden until hover
+   (overrides earlier conflicting rules)
+   =========================== */
+.movie-card {
+  position: relative; /* ensure pseudo-element positions correctly */
+  z-index: 1;
+  overflow: visible; /* allow glow to show outside edges */
+}
+
+/* make sure image sits above the rotating glow */
+.movie-card img {
+  position: relative;
+  z-index: 2;
+}
+
+/* ensure info sits above image when revealed */
+.movie-card .movie-info {
+  transform: translateY(100%) !important; /* keep it hidden */
+  opacity: 0 !important;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.28s ease;
+  z-index: 4;
+  pointer-events: none; /* avoid accidental mouse events when hidden */
+}
+
+/* reveal only on hover (and enable pointer events when visible) */
+.movie-card:hover .movie-info {
+  transform: translateY(0) !important;
+  opacity: 1 !important;
+  pointer-events: auto;
+}
+
+/* ===========================
+   LASER / MOVING BORDER GLOW
+   - Uses a rotating conic-gradient behind the card
+   - The gradient is slightly blurred so it looks like a neon laser rim
+   =========================== */
+
+.movie-card::before {
+  content: "";
+  position: absolute;
+  /* expand slightly outside the card so glow shows as a rim */
+  inset: -8px;
+  border-radius: 14px; /* match/beat your card's radius to stay rounded */
+  z-index: 0; /* behind the card content (image) */
+  pointer-events: none;
+
+  /* moving gradient */
+  background: conic-gradient(
+    from 0deg,
+    #ff00ff,
+    #7c3aed,
+    #00eaff,
+    #ff00ff
+  );
+
+  /* soften the glow */
+  filter: blur(6px) saturate(1.2);
+  opacity: 0.95;
+
+  /* rotation creates the continuous moving effect */
+  transform: rotate(0deg);
+  animation: mm-laser-spin 5.5s linear infinite;
+}
+
+/* small, subtle intensify on hover (optional) */
+.movie-card:hover::before {
+  filter: blur(4px) saturate(1.4);
+}
+
+/* animation */
+@keyframes mm-laser-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* OPTIONAL: strengthen inner card contrast so the glow is visible */
+.movie-card {
+  /* if you want the glow to "pop" more, lighten the outline shadow */
+  box-shadow: 0 10px 24px rgba(0,0,0,0.45);
+}
